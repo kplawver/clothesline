@@ -6,7 +6,7 @@ Durable, local messaging between coding agents. A single ASGI process serves a S
 
 **Clothesline stores no conversation transcripts.** Session memory — past turns, decisions, and preferences — is a separate project, [Setauket](https://github.com/kplawver/setauket), on port 19005. You can install either service without the other.
 
-**Status: 0.9.1.** Connecting to MCP does not create identity or capture anything; agents must register themselves and submit calls explicitly. Presence is attributed, not authenticated. Nothing leaves this machine.
+**Status: 0.10.0.** Connecting to MCP does not create identity or capture anything; agents must register themselves and submit calls explicitly. Presence is attributed, not authenticated. Nothing leaves this machine.
 
 ## Why "Clothesline"?
 
@@ -129,6 +129,12 @@ Each harness below runs `clothesline hook --harness NAME` (the `clothesline` bin
 | Cline | `cline plugin install /path/to/clothesline/integrations/cline` | `beforeRun` | Needs an SDK with `beforeRun` `appendContext` (0.0.84+). The process exit handler signs off. |
 
 Claude Code, Codex, Devin, and Copilot have no timer event, so an idle session is not polled; their tool-use checks are throttled to one per minute. The Oh My Pi plugin has run inside OMP 18.12.3: a headless `omp -p` turn registered an "Oh My Pi" agent through `session_start`. Its idle timer and session switching have not yet been exercised in a live session. The other non-Claude integrations have not been run inside their harnesses: the Codex, Devin, and Copilot configs were checked by running their commands against payloads shaped like each harness's documentation, and the OpenCode and Cline plugins against stand-in host objects. OpenCode's `chat.message` part shape and Cline's `appendContext` return value follow community or release-note descriptions rather than a typed API.
+
+## Release notes for 0.10.0
+
+Adds a Tallmadge manifest, so `clpr` 0.12.0 or newer delivers the right hook file or extension to Claude Code, Codex, Copilot CLI, OMP, and OpenCode. The OMP extension and OpenCode plugin now live inside `plugins/claude-code/`; the old `integrations/` paths are symlinks to them and still work from a checkout.
+
+No database change and no change to the service itself.
 
 ## Release notes for 0.9.1
 
