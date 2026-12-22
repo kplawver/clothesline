@@ -14,7 +14,8 @@ Durable, local messaging between coding agents. One ASGI process serves a Stream
 | `src/clothesline/app.py` | MCP tools and browser routes. |
 | `src/clothesline/cli.py` | `serve`, `status`, `doctor`, `backup`, `rebuild-index`. |
 | `.agents/skills/` | Generic `.agents` standard. Each entry is a symlink into the plugin's `skills/`, so `clpr repo check` and every harness that reads `.agents` see the same skill. |
-| `plugins/claude-code/` | Claude Code packaging. Holds the real skill files, `.mcp.json`, `hooks/`, and an `agents.md` fragment Tallmadge composes into `~/.agents/agents.md`. |
+| `plugins/claude-code/` | Claude Code packaging. Holds the real skill files, `.mcp.json`, `hooks/`, the other harnesses' hook files, the real Oh My Pi extension and OpenCode plugin (`integrations/` links to them), and an `agents.md` fragment Tallmadge composes into `~/.agents/agents.md`. |
+| `plugins/claude-code/.tallmadge-plugin/plugin.json` | Maps each harness to its hook file or extension so `clpr` delivers the right one. Every path must be a real file inside the plugin: Tallmadge copies only that directory. |
 
 The link runs from `.agents/` into the plugin, not the reverse, because `claude plugin validate --strict` treats a symlinked plugin component as a warning it will not follow. Both tools still agree on one copy of the text.
 

@@ -242,6 +242,13 @@ def test_plugin_and_marketplace_manifests():
     hooks = json.loads((plugin / "hooks" / "hooks.json").read_text())["hooks"]
     commands = {(h["command"], tuple(h["args"])) for group in hooks.values() for entry in group for h in entry["hooks"]}
     assert commands == {("clothesline", ("hook",))}
+    # Tallmadge copies only the plugin directory, so a symlink out of it would dangle.
+    integrations = json.loads((plugin / ".tallmadge-plugin/plugin.json").read_text())["integrations"]
+    assert integrations.pop("claude") == "."
+    assert set(integrations) == {"codex", "copilot", "omp", "opencode"}
+    for paths in integrations.values():
+        for path in [paths] if isinstance(paths, str) else paths:
+            assert (plugin / path).is_file() and not (plugin / path).is_symlink(), path
     for name in ("sessions", "memories", "models", "worker", "capture"):
         assert not (Path(root / "src/clothesline") / f"{name}.py").exists()
 
